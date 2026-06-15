@@ -1,0 +1,233 @@
+---
+import { services, barbers, site } from "../data/site";
+import SectionHeading from "./SectionHeading.astro";
+
+// Half-hour slots roughly spanning shop hours (Tue–Sat, earliest open → latest close).
+const times = [
+  "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
+  "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
+  "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM", "5:00 PM", "5:30 PM",
+  "6:00 PM", "6:30 PM",
+];
+
+// Shared input styling — dark field, brass focus, cream text, accessible contrast.
+const field =
+  "w-full rounded-sm border border-ink-line bg-ink px-4 py-3 text-cream placeholder:text-stone/70 transition-colors focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass-bright/60";
+const label =
+  "mb-2 block font-display text-sm uppercase tracking-[0.14em] text-cream";
+---
+
+<section id="inquire" class="border-t border-ink-line bg-ink-soft py-section">
+  <div class="mx-auto max-w-3xl px-5 sm:px-8">
+    <div class="reveal">
+      <SectionHeading eyebrow="Have a question?" title="Send an Inquiry" align="center" />
+      <p class="mx-auto mt-6 max-w-xl text-center text-stone">
+        Not ready to book? Send a note and we'll get right back to you.
+      </p>
+    </div>
+
+    <!-- ============================================================
+         FORM
+         No backend by default. To wire real submissions via Web3Forms,
+         see README → "Wiring real submissions (Web3Forms)".
+         ============================================================ -->
+    <form
+      id="inquiry-form"
+      class="reveal mt-12"
+      novalidate
+      method="POST"
+      action="https://api.web3forms.com/submit"
+    >
+      <!-- TODO(Web3Forms): paste your real access key to enable email delivery.
+           Until then the inline script handles submission client-side only. -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+      <input type="hidden" name="subject" value={`New inquiry — ${site.name}`} />
+      <input type="hidden" name="from_name" value={site.name} />
+      <!-- Honeypot (spam trap, kept off-screen) -->
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+      <div class="grid gap-6 sm:grid-cols-2">
+        <!-- Full name -->
+        <div class="sm:col-span-2">
+          <label for="if-name" class={label}>Full name <span class="text-brass">*</span></label>
+          <input
+            id="if-name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="Jordan Hayes"
+            class={field}
+          />
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label for="if-phone" class={label}>Phone <span class="text-brass">*</span></label>
+          <input
+            id="if-phone"
+            name="phone"
+            type="tel"
+            required
+            autocomplete="tel"
+            inputmode="tel"
+            placeholder="(303) 555-0142"
+            class={field}
+          />
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="if-email" class={label}>Email</label>
+          <input
+            id="if-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@email.com"
+            class={field}
+          />
+        </div>
+
+        <!-- Service -->
+        <div>
+          <label for="if-service" class={label}>Service of interest</label>
+          <select id="if-service" name="service" class={field}>
+            <option value="" disabled selected>Choose a service…</option>
+            {
+              services.map((s) => (
+                <option value={`${s.name} (${s.price})`}>
+                  {s.name} — {s.price}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+
+        <!-- Preferred barber -->
+        <div>
+          <label for="if-barber" class={label}>Preferred barber</label>
+          <select id="if-barber" name="barber" class={field}>
+            <option value="No preference" selected>No preference</option>
+            {barbers.map((b) => <option value={b.name}>{b.name} — {b.specialty}</option>)}
+          </select>
+        </div>
+
+        <!-- Preferred date -->
+        <div>
+          <label for="if-date" class={label}>Preferred date</label>
+          <input id="if-date" name="date" type="date" class={`${field} [color-scheme:dark]`} />
+        </div>
+
+        <!-- Preferred time -->
+        <div>
+          <label for="if-time" class={label}>Preferred time</label>
+          <select id="if-time" name="time" class={field}>
+            <option value="" disabled selected>Choose a time…</option>
+            {times.map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </div>
+
+        <!-- Message -->
+        <div class="sm:col-span-2">
+          <label for="if-notes" class={label}>Your question <span class="text-stone">(optional)</span></label>
+          <textarea
+            id="if-notes"
+            name="notes"
+            rows="4"
+            placeholder="Ask us anything — pricing, walk-ins, parking, a specific style, etc."
+            class={field}
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Error summary (announced to screen readers) -->
+      <p
+        id="if-error"
+        class="mt-6 hidden text-sm text-brass-bright"
+        role="alert"
+      ></p>
+
+      <button
+        type="submit"
+        class="mt-8 w-full rounded-sm bg-brass px-9 py-4 font-display text-base font-600 uppercase tracking-[0.16em] text-ink transition-colors hover:bg-brass-bright sm:w-auto"
+      >
+        Send Inquiry
+      </button>
+
+      <p class="mt-6 text-sm text-stone">
+        Ready to lock in a time?
+        <a href="#book" class="text-cream underline decoration-brass/60 underline-offset-4 hover:text-brass">Book an appointment →</a>
+      </p>
+    </form>
+
+    <!-- ============================================================
+         SUCCESS STATE — swapped in for the form on submit.
+         ============================================================ -->
+    <div
+      id="inquiry-success"
+      class="reveal mt-12 hidden text-center"
+      role="status"
+      aria-live="polite"
+    >
+      <span
+        class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-brass text-brass"
+        aria-hidden="true"
+      >
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </span>
+      <h3 class="font-display mt-6 text-3xl uppercase text-cream sm:text-4xl">Inquiry sent</h3>
+      <p id="inquiry-success-msg" class="mx-auto mt-4 max-w-md text-stone"></p>
+      <p class="mt-6 text-sm text-stone">
+        Need it sooner? Call us at
+        <a href={site.phoneHref} class="text-cream underline decoration-brass/60 underline-offset-4 hover:text-brass">{site.phone}</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("inquiry-form") as HTMLFormElement | null;
+  const success = document.getElementById("inquiry-success");
+  const successMsg = document.getElementById("inquiry-success-msg");
+  const errorBox = document.getElementById("if-error");
+
+  if (form && success && successMsg && errorBox) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      errorBox.classList.add("hidden");
+      errorBox.textContent = "";
+
+      // Native constraint validation covers required + type=email/tel.
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector(":invalid") as HTMLElement | null;
+        errorBox.textContent = "Please fill in the required fields (name and phone).";
+        errorBox.classList.remove("hidden");
+        firstInvalid?.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const firstName = name.split(/\s+/)[0] || "you";
+
+      successMsg.textContent =
+        `Thanks, ${firstName} — we got your note and we'll get right back to you.`;
+
+      // Swap form → success message.
+      form.classList.add("hidden");
+      success.classList.remove("hidden");
+
+      // Move focus to the confirmation for screen-reader + keyboard users.
+      success.setAttribute("tabindex", "-1");
+      success.focus({ preventScroll: reduceMotion });
+      if (!reduceMotion) {
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  }
+</script>

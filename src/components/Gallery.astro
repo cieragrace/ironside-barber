@@ -1,0 +1,34 @@
+---
+import { gallery } from "../data/site";
+import SectionHeading from "./SectionHeading.astro";
+---
+
+<section id="gallery" class="border-t border-ink-line bg-ink py-section">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="reveal">
+      <SectionHeading eyebrow="The Work" title="Gallery" />
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+      {
+        gallery.map((g, i) => (
+          <figure
+            class={`group relative overflow-hidden rounded-sm border border-ink-line reveal ${
+              i % 5 === 0 ? "md:col-span-2 md:row-span-2" : ""
+            }`}
+          >
+            <img
+              src={g.src}
+              alt={g.alt}
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              loading="lazy"
+              width="800"
+              height="800"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/20" />
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+---
+import { site, hours } from "../data/site";
+import SectionHeading from "./SectionHeading.astro";
+
+const mapQuery = encodeURIComponent(site.address);
+// Standard Google Maps embed (no API key required for the public embed endpoint).
+const mapSrc = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+---
+
+<section id="visit" class="border-t border-ink-line bg-ink py-section">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="reveal">
+      <SectionHeading eyebrow="Find Us" title="Visit the Shop" />
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-14">
+      <!-- Details -->
+      <div class="reveal">
+        <div class="space-y-8">
+          <div>
+            <h3 class="eyebrow mb-3">Hours</h3>
+            <dl class="divide-y divide-ink-line">
+              {
+                hours.map((h) => (
+                  <div class="flex items-baseline justify-between py-2.5">
+                    <dt class="text-cream">{h.day}</dt>
+                    <dd
+                      class={`font-display text-lg uppercase ${
+                        h.time === "Closed" ? "text-oxblood" : "text-brass"
+                      }`}
+                    >
+                      {h.time}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+
+          <div>
+            <h3 class="eyebrow mb-3">Location</h3>
+            <address class="not-italic leading-relaxed text-cream/90">
+              {site.address}<br />
+              <span class="text-stone">{site.neighborhood}</span>
+            </address>
+          </div>
+
+          <div>
+            <h3 class="eyebrow mb-3">Get in Touch</h3>
+            <ul class="space-y-1.5 text-cream/90">
+              <li>
+                <a href={site.phoneHref} class="underline decoration-brass/60 underline-offset-4 hover:text-brass">{site.phone}</a>
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`} class="underline decoration-brass/60 underline-offset-4 hover:text-brass">{site.email}</a>
+              </li>
+              <li>
+                <a href={site.instagramUrl} class="underline decoration-brass/60 underline-offset-4 hover:text-brass">{site.instagram}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="reveal overflow-hidden rounded-sm border border-ink-line">
+        <iframe
+          title={`Map to ${site.name}`}
+          src={mapSrc}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="h-full min-h-[340px] w-full grayscale-[35%] contrast-[1.05]"
+          style="border:0"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

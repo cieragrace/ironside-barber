@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ===========================================================
+   Ironside Barber Co. — Design System (Tailwind v4 @theme)
+   =========================================================== */
+@theme {
+  /* Palette */
+  --color-ink: #14110f;
+  --color-ink-soft: #1c1815;
+  --color-ink-line: #2a241f;
+  --color-cream: #f4efe7;
+  --color-brass: #c8922a;
+  --color-brass-bright: #e0a838;
+  --color-oxblood: #7a2e2e;
+  --color-oxblood-deep: #5f2222;
+  --color-stone: #8a8178;
+
+  /* Typography */
+  --font-display: "Oswald", "Bebas Neue", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Spacing rhythm */
+  --spacing-section: 6rem;
+}
+
+/* ---- Base ---- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* offset sticky nav */
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle film-grain / paper texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Display headings ---- */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+
+/* ---- Eyebrow label ---- */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.8rem;
+  color: var(--color-brass);
+}
+
+/* ---- Hairline rule ---- */
+.hr-brass {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-brass) 60%, transparent),
+    transparent
+  );
+}
+
+/* ---- Focus states (accessibility) ---- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-brass-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---- Barber-pole accent stripe (tasteful, thin) ---- */
+.barber-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-oxblood) 0 10px,
+    var(--color-cream) 10px 20px,
+    var(--color-ink) 20px 30px
+  );
+}
+
+/* ---- Reveal on scroll (CSS only, no JS dependency) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: reveal 0.8s ease forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

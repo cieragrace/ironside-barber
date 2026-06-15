@@ -1,0 +1,62 @@
+---
+import { site } from "../data/site";
+const heroImg =
+  "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1600&q=80&auto=format&fit=crop";
+---
+
+<section id="top" class="relative flex min-h-[100svh] items-center overflow-hidden">
+  <!-- Background image -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src={heroImg}
+      alt="Barber detailing a client's cut inside Ironside Barber Co."
+      class="h-full w-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+      width="1600"
+      height="1067"
+    />
+    <!-- Layered overlays for contrast + mood -->
+    <div class="absolute inset-0 bg-ink/75"></div>
+    <div
+      class="absolute inset-0"
+      style="background:linear-gradient(180deg,rgba(20,17,15,.55) 0%,rgba(20,17,15,.35) 40%,rgba(20,17,15,.95) 100%)"
+    >
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-5 pt-24 sm:px-8">
+    <p class="eyebrow mb-5">Est. {site.established} · {site.neighborhood}</p>
+
+    <h1
+      class="font-display max-w-4xl text-6xl uppercase text-cream sm:text-7xl md:text-8xl lg:text-9xl"
+    >
+      A Proper<br />
+      <span class="text-brass">Barbershop.</span>
+    </h1>
+
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-stone sm:text-xl">
+      {site.tagline} Skin fades, scissor work and hot-towel straight-razor
+      shaves — done right, in the heart of Denver's RiNo.
+    </p>
+
+    <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <a
+        href={site.bookingUrl}
+        class="rounded-sm bg-brass px-8 py-4 text-center font-display text-base font-600 uppercase tracking-[0.16em] text-ink transition-colors hover:bg-brass-bright"
+      >
+        Book a Chair
+      </a>
+      <a
+        href="#services"
+        class="rounded-sm border border-cream/30 px-8 py-4 text-center font-display text-base font-600 uppercase tracking-[0.16em] text-cream transition-colors hover:border-brass hover:text-brass"
+      >
+        View Services
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom barber-pole hairline -->
+  <div class="absolute inset-x-0 bottom-0 z-10 h-1 barber-stripe opacity-80" aria-hidden="true"></div>
+</section>

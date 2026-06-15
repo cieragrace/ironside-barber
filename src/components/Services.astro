@@ -1,0 +1,45 @@
+---
+import { services, site } from "../data/site";
+import SectionHeading from "./SectionHeading.astro";
+---
+
+<section id="services" class="border-t border-ink-line bg-ink py-section">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="reveal">
+      <SectionHeading eyebrow="The Menu" title="Services & Pricing" />
+    </div>
+
+    <p class="mt-6 max-w-2xl text-stone">
+      Every service starts with a real consultation. Walk-ins welcome —
+      booking recommended, especially evenings and weekends.
+    </p>
+
+    <ul class="mt-12 grid gap-x-12 gap-y-2 md:grid-cols-2">
+      {
+        services.map((s) => (
+          <li class="group border-b border-ink-line py-5 reveal">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-2xl uppercase text-cream transition-colors group-hover:text-brass">
+                {s.name}
+              </h3>
+              <span class="font-display text-2xl text-brass">{s.price}</span>
+            </div>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone">{s.desc}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+      <a
+        href={site.bookingUrl}
+        class="rounded-sm bg-brass px-7 py-3.5 font-display text-sm font-600 uppercase tracking-[0.16em] text-ink transition-colors hover:bg-brass-bright"
+      >
+        Book an Appointment
+      </a>
+      <p class="text-sm text-stone">
+        Or call <a href={site.phoneHref} class="text-cream underline decoration-brass/60 underline-offset-4 hover:text-brass">{site.phone}</a>
+      </p>
+    </div>
+  </div>
+</section>
